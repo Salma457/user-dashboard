@@ -1,0 +1,444 @@
+/* You can add global styles to this file, and also import other style files */
+@import "@angular/material/prebuilt-themes/indigo-pink.css";
+
+/* Global styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  font-family: 'Roboto', 'Helvetica Neue', sans-serif;
+  background-attachment: fixed;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  scroll-behavior: smooth;
+}
+
+/* Light theme (default) */
+.light-theme {
+  --primary-bg: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  --card-bg: #ffffff;
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --border-color: #e0e0e0;
+  --shadow-color: rgba(0, 0, 0, 0.1);
+  --hover-bg: #f8f9fa;
+  --accent-color: #6a1b9a;
+  --accent-hover: #9c27b0;
+  --success-color: #4caf50;
+  --error-color: #f44336;
+  --warning-color: #ff9800;
+  --info-color: #2196f3;
+}
+
+/* Dark theme */
+.dark-theme {
+  --primary-bg: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  --card-bg: #2c3e50;
+  --text-primary: #ffffff;
+  --text-secondary: #bdc3c7;
+  --border-color: #34495e;
+  --shadow-color: rgba(0, 0, 0, 0.3);
+  --hover-bg: #3d5166;
+  --accent-color: #9c27b0;
+  --accent-hover: #ba68c8;
+  --success-color: #81c784;
+  --error-color: #e57373;
+  --warning-color: #ffb74d;
+  --info-color: #64b5f6;
+}
+
+body {
+  background: var(--primary-bg);
+  color: var(--text-primary);
+  transition: background 0.5s ease, color 0.3s ease;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent-color);
+  border-radius: 10px;
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-hover);
+}
+
+/* Enhanced Card Design with Blur and Glow */
+.mat-mdc-card {
+  border-radius: 16px !important;
+  background: var(--card-bg) !important;
+  border: 1px solid var(--border-color) !important;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 4px 20px var(--shadow-color),
+    0 0 15px rgba(106, 27, 154, 0.2);
+
+  /* Light theme specific glow */
+  .light-theme & {
+    box-shadow:
+      0 4px 20px var(--shadow-color),
+      0 0 15px rgba(156, 39, 176, 0.15);
+  }
+
+  /* Dark theme specific glow */
+  .dark-theme & {
+    box-shadow:
+      0 4px 20px var(--shadow-color),
+      0 0 20px rgba(156, 39, 176, 0.3);
+  }
+
+  /* Gradient overlay */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(106, 27, 154, 0.05) 0%,
+      rgba(156, 39, 176, 0.03) 100%
+    );
+    z-index: -1;
+    border-radius: inherit;
+  }
+
+  /* Hover effects */
+  &:hover {
+    backdrop-filter: blur(12px);
+    transform: translateY(-5px) scale(1.02);
+
+    .light-theme & {
+      box-shadow:
+        0 8px 30px var(--shadow-color),
+        0 0 25px rgba(156, 39, 176, 0.2);
+    }
+
+    .dark-theme & {
+      box-shadow:
+        0 8px 30px var(--shadow-color),
+        0 0 30px rgba(156, 39, 176, 0.4);
+    }
+  }
+}
+
+/* Fallback for browsers without backdrop-filter support */
+@supports not (backdrop-filter: blur(10px)) {
+  .mat-mdc-card {
+    background: rgba(var(--card-bg), 0.9) !important;
+
+    &:hover {
+      background: rgba(var(--card-bg), 0.95) !important;
+    }
+  }
+}
+
+/* Rest of your existing styles... */
+.mat-mdc-button {
+  border-radius: 8px !important;
+  transition: all 0.3s ease !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.mat-mdc-button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.5);
+  opacity: 0;
+  border-radius: 100%;
+  transform: scale(1, 1) translate(-50%, -50%);
+  transform-origin: 50% 50%;
+}
+
+.mat-mdc-button:focus:not(:active)::after {
+  animation: ripple 0.6s ease-out;
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0, 0);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(20, 20);
+    opacity: 0;
+  }
+}
+
+.mat-mdc-raised-button {
+  border-radius: 8px !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 3px 5px var(--shadow-color) !important;
+}
+
+.mat-mdc-raised-button:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 5px 15px var(--shadow-color) !important;
+}
+
+.mat-mdc-form-field {
+  border-radius: 8px !important;
+  transition: all 0.3s ease !important;
+}
+
+/* Dark theme overrides */
+.dark-theme .mat-mdc-card {
+  background: var(--card-bg) !important;
+  color: var(--text-primary) !important;
+}
+
+.dark-theme .mat-mdc-button {
+  color: var(--text-primary) !important;
+}
+
+.dark-theme .mat-mdc-raised-button {
+  color: var(--text-primary) !important;
+}
+
+/* Animation classes */
+.fade-in {
+  animation: fadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.slide-up {
+  animation: slideUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.zoom-in {
+  animation: zoomIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.pulse {
+  animation: pulse 2s infinite;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(var(--accent-color), 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(var(--accent-color), 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(var(--accent-color), 0);
+  }
+}
+
+/* Responsive utilities */
+@media (max-width: 768px) {
+  .mat-mdc-card {
+    margin: 8px !important;
+    border-radius: 12px !important;
+    backdrop-filter: blur(8px);
+  }
+
+  .mat-mdc-card:hover {
+    transform: translateY(-3px) !important;
+    backdrop-filter: blur(10px);
+  }
+}
+
+/* Enhanced Dark theme paginator */
+.dark-theme .mat-mdc-paginator {
+  background: var(--card-bg) !important;
+  color: var(--text-primary) !important;
+  border-top: 1px solid var(--border-color) !important;
+  transition: all 0.3s ease;
+}
+
+.dark-theme .mat-mdc-paginator-container {
+  background: var(--card-bg) !important;
+}
+
+.dark-theme .mat-mdc-paginator .mat-mdc-icon-button,
+.dark-theme .mat-mdc-paginator .mat-mdc-select-value,
+.dark-theme .mat-mdc-paginator .mat-mdc-select-arrow,
+.dark-theme .mat-mdc-paginator-page-size-label,
+.dark-theme .mat-mdc-paginator-range-label {
+  color: var(--text-primary) !important;
+}
+
+.dark-theme .mat-mdc-paginator-page-size-label,
+.dark-theme .mat-mdc-paginator-range-label {
+  color: var(--text-secondary) !important;
+}
+
+.dark-theme .mat-mdc-paginator .mat-mdc-icon-button mat-icon,
+.dark-theme .mat-mdc-paginator .mat-mdc-icon-button svg {
+  color: var(--text-primary) !important;
+  fill: var(--text-primary) !important;
+}
+
+/* Floating action button animation */
+.mat-mdc-fab {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  animation: float 3s ease-in-out infinite !important;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Tooltip animations */
+.mat-mdc-tooltip {
+  animation: tooltipFadeIn 0.2s ease-out !important;
+}
+
+@keyframes tooltipFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Snackbar animations */
+.mat-mdc-snack-bar-container {
+  animation: snackbarSlideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+@keyframes snackbarSlideIn {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Input field focus animation */
+.mat-mdc-form-field-focus-overlay {
+  animation: inputFocus 0.3s ease-out !important;
+}
+
+@keyframes inputFocus {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Progress spinner animation */
+.mat-mdc-progress-spinner {
+  animation: spinnerRotate 1.5s linear infinite !important;
+}
+
+@keyframes spinnerRotate {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Checkbox animation */
+.mat-mdc-checkbox .mdc-checkbox__background {
+  transition: all 0.2s ease !important;
+}
+
+/* Radio button animation */
+.mat-mdc-radio-button .mdc-radio__inner-circle {
+  transform: scale(0);
+  transition: transform 0.2s ease !important;
+}
+
+.mat-mdc-radio-button .mdc-radio__native-control:checked ~ .mdc-radio__background .mdc-radio__inner-circle {
+  transform: scale(1);
+}
+
+/* Slide animation for tabs */
+.mat-mdc-tab-group .mat-mdc-tab-body-content {
+  animation: tabSlide 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+@keyframes tabSlide {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Enhanced focus styles */
+:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Smooth transitions for theme changes */
+.theme-transition * {
+  transition: background-color 0.5s ease, color 0.3s ease, border-color 0.5s ease;
+}
